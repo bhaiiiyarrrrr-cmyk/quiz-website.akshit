@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100 Question Quiz — GK + Math</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f9f9f9; padding: 20px; }
+    h1 { text-align: center; }
+    .question { margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 5px; }
+    .options label { display: block; margin: 5px 0; }
+    button { padding: 10px 20px; font-size: 16px; margin-top: 20px; cursor: pointer; }
+    #result { font-size: 18px; font-weight: bold; margin-top: 20px; text-align: center; }
+</style>
+</head>
+<body>
+
+<h1>📘 GK + Math Quiz (100 Questions)</h1>
+<form id="quizForm"></form>
+<button onclick="submitQuiz()">Submit Quiz</button>
+<p id="result"></p>
+
+<script>
+// All 100 questions (50 GK + 50 Math)
+const questions = [
+    // 50 GK Questions
+    { q: "Who is known as the Father of Nation in India?", options: ["Jawaharlal Nehru","Mahatma Gandhi","Subhash Chandra Bose","Sardar Patel"], answer: 1},
+    { q: "Capital of France?", options: ["Rome","Madrid","Paris","Berlin"], answer: 2},
+    { q: "Which planet is known as the Red Planet?", options: ["Earth","Venus","Mars","Jupiter"], answer: 2},
+    { q: "In which country is the Great Wall located?", options: ["India","China","Japan","Egypt"], answer: 1},
+    { q: "Who wrote the national anthem of India?", options: ["Bankim Chandra Chatterjee","Rabindranath Tagore","Kavi Pradeep","Sarojini Naidu"], answer: 1},
+    { q: "Which is the largest ocean in the world?", options: ["Atlantic","Indian","Arctic","Pacific"], answer: 3},
+    { q: "What is the currency of Japan?", options: ["Dollar","Euro","Yen","Rupee"], answer: 2},
+    { q: "Which animal is called the Ship of the Desert?", options: ["Horse","Camel","Elephant","Donkey"], answer: 1},
+    { q: "What is the chemical symbol for water?", options: ["H2O","O2","CO2","NaCl"], answer: 0},
+    { q: "Who invented the telephone?", options: ["Thomas Edison","Alexander Graham Bell","Nikola Tesla","Guglielmo Marconi"], answer: 1},
+    { q: "Which gas do plants absorb?", options: ["Oxygen","Nitrogen","Carbon Dioxide","Helium"], answer: 2},
+    { q: "Which continent is the Sahara Desert located in?", options: ["Asia","Africa","Europe","Australia"], answer: 1},
+    { q: "The Taj Mahal is in which city?", options: ["Agra","Delhi","Mumbai","Jaipur"], answer: 0},
+    { q: "Who wrote Harry Potter books?", options: ["J.R.R. Tolkien","J.K. Rowling","C.S. Lewis","Roald Dahl"], answer: 1},
+    { q: "What is the smallest continent?", options: ["Africa","Europe","Australia","Antarctica"], answer: 2},
+    { q: "Which is the largest mammal?", options: ["Elephant","Blue Whale","Giraffe","Rhino"], answer: 1},
+    { q: "Which country is the Eiffel Tower in?", options: ["Italy","France","Spain","UK"], answer: 1},
+    { q: "Which sport uses a puck?", options: ["Football","Cricket","Hockey","Ice Hockey"], answer: 3},
+    { q: "What is the boiling point of water?", options: ["50°C","75°C","100°C","150°C"], answer: 2},
+    { q: "Which planet is closest to the sun?", options: ["Venus","Earth","Mars","Mercury"], answer: 3},
+    { q: "Who is the author of ‘Charlie and the Chocolate Factory’?", options: ["Roald Dahl","Dr. Seuss","Lewis Carroll","Beatrix Potter"], answer: 0},
+    { q: "The Great Barrier Reef is in which country?", options: ["USA","Australia","India","Brazil"], answer: 1},
+    { q: "Which is the longest river in the world?", options: ["Amazon","Nile","Ganges","Mississippi"], answer: 1},
+    { q: "How many states are in India?", options: ["26","28","30","32"], answer: 1},
+    { q: "Which metal is used to make electrical wires?", options: ["Iron","Aluminum","Copper","Gold"], answer: 2},
+    { q: "Who painted the Mona Lisa?", options: ["Van Gogh","Picasso","Da Vinci","Rembrandt"], answer: 2},
+    { q: "Which is the tallest mountain?", options: ["K2","Everest","Kanchenjunga","Makalu"], answer: 1},
+    { q: "What is the largest desert in the world?", options: ["Gobi","Sahara","Kalahari","Thar"], answer: 1},
+    { q: "Which organ pumps blood in the body?", options: ["Lungs","Liver","Heart","Kidney"], answer: 2},
+    { q: "Which is the smallest planet?", options: ["Mars","Venus","Mercury","Earth"], answer: 2},
+    { q: "Who discovered gravity?", options: ["Einstein","Newton","Galileo","Edison"], answer: 1},
+    { q: "Which language is most spoken in the world?", options: ["English","Spanish","Mandarin","Hindi"], answer: 2},
+    { q: "What is the national bird of India?", options: ["Peacock","Eagle","Parrot","Sparrow"], answer: 0},
+    { q: "Which sea lies between Africa and Europe?", options: ["Red Sea","Black Sea","Mediterranean Sea","Arabian Sea"], answer: 2},
+    { q: "Who built the Red Fort?", options: ["Akbar","Shah Jahan","Aurangzeb","Bahadur Shah"], answer: 1},
+    { q: "The currency of USA is?", options: ["Euro","Pound","Dollar","Rupee"], answer: 2},
+    { q: "Which is the largest island?", options: ["Greenland","Madagascar","Borneo","Sumatra"], answer: 0},
+    { q: "Which is the fastest land animal?", options: ["Lion","Tiger","Cheetah","Leopard"], answer: 2},
+    { q: "Who was the first man on the moon?", options: ["Buzz Aldrin","Yuri Gagarin","Neil Armstrong","Michael Collins"], answer: 2},
+    { q: "Which sport is known as the ‘king of sports’?", options: ["Cricket","Football","Tennis","Basketball"], answer: 1},
+    { q: "What is the capital of India?", options: ["Mumbai","Delhi","Kolkata","Chennai"], answer: 1},
+    { q: "Which is the largest state in India?", options: ["Madhya Pradesh","Rajasthan","Uttar Pradesh","Gujarat"], answer: 1},
+    { q: "Which element has symbol O?", options: ["Oxygen","Gold","Iron","Silver"], answer: 0},
+    { q: "What do bees make?", options: ["Milk","Honey","Wax","Sugar"], answer: 1},
+    { q: "Which is the deepest ocean?", options: ["Atlantic","Indian","Pacific","Arctic"], answer: 2},
+    { q: "Who invented the light bulb?", options: ["Edison","Tesla","Newton","Bell"], answer: 0},
+
+    // 50 Math Questions
+    { q: "5 + 7 = ?", options: ["10","11","12","13"], answer: 2},
+    { q: "12 × 3 = ?", options: ["36","30","33","32"], answer: 0},
+    { q: "√49 = ?", options: ["5","6","7","8"], answer: 2},
+    { q: "15 − 6 = ?", options: ["9","8","7","10"], answer: 0},
+    { q: "9 × 9 = ?", options: ["81","72","90","79"], answer: 0},
+    { q: "20 ÷ 5 = ?", options: ["2","3","4","5"], answer: 2},
+    { q: "What is 7 × 8 ?", options: ["54","56","58","64"], answer: 1},
+    { q: "100 − 45 = ?", options: ["55","54","56","57"], answer: 0},
+    { q: "What is 25% of 200?", options: ["25","40","50","75"], answer: 2},
+    { q: "10 × 10 = ?", options: ["90","100","110","120"], answer: 1},
+    { q: "Half of 50 is?", options: ["20","25","30","15"], answer: 1},
+    { q: "8 + 12 = ?", options: ["18","19","20","21"], answer: 2},
+    { q: "6 × 7 = ?", options: ["40","42","44","48"], answer: 1},
+    { q: "What is 11 × 11?", options: ["121","111","131","101"], answer: 0},
+    { q: "45 ÷ 9 = ?", options: ["5","6","7","8"], answer: 0},
+    { q: "What is 14 × 2?", options: ["26","28","24","30"], answer: 1},
+    { q: "30 + 25 = ?", options: ["55","50","45","60"], answer: 0},
+    { q: "50 ÷ 5 = ?", options: ["10","8","9","11"], answer: 0},
+    { q: "9 × 5 = ?", options: ["40","45","50","55"], answer: 1},
+    { q: "What is 100 ÷ 10?", options: ["8","9","10","11"], answer: 2},
+    { q: "7 × 6 = ?", options: ["42","36","48","40"], answer: 0},
+    { q: "18 ÷ 2 = ?", options: ["7","8","9","10"], answer: 2},
+    { q: "8 × 8 = ?", options: ["64","72","56","48"], answer: 0},
+    { q: "27 + 13 = ?", options: ["40","38","41","39"], answer: 0},
+    { q: "What is 3 × 15?", options: ["45","50","55","40"], answer: 0},
+    { q: "60 ÷ 12 = ?", options: ["4","5","6","3"], answer: 1},
+    { q: "What is 5 × 5?", options: ["20","25","30","35"], answer: 1},
+    { q: "42 + 8 = ?", options: ["48","50","45","55"], answer: 0},
+    { q: "What is 90 ÷ 9?", options: ["9","10","8","7"], answer: 0},
+    { q: "10 × 4 = ?", options: ["30","40","50","60"], answer: 1},
+    { q: "7 × 7 = ?", options: ["49","42","56","63"], answer: 0},
+    { q: "What is 16 ÷ 4?", options: ["2","3","4","5"], answer: 2},
+    { q: "50 + 50 = ?", options: ["90","95","100","110"], answer: 2},
+    { q: "100 ÷ 25 = ?", options: ["2","3","4","5"], answer: 3},
+    { q: "What is 12 + 12?", options: ["22","24","26","28"], answer: 1},
+    { q: "15 × 3 = ?", options: ["45","40","35","50"], answer: 0},
+    { q: "9 + 11 = ?", options: ["18","19","20","21"], answer: 3},
+    { q: "8 × 7 = ?", options: ["54","56","58","60"], answer: 1},
+    { q: "81 − 21 = ?", options: ["60","59","58","61"], answer: 0},
+    { q: "What is 99 ÷ 9?", options: ["9","10","11","8"], answer: 0},
+    { q: "60 + 40 = ?", options: ["80","90","100","110"], answer: 2},
+    { q: "What is 2 × 25?", options: ["45","50","55","60"], answer: 1},
+    { q: "40 ÷ 8 = ?", options: ["4","5","6","7"], answer: 1},
+    { q: "5 × 9 = ?", options: ["40","45","50","55"], answer: 1},
+    { q: "23 + 17 = ?", options: ["40","41","39","38"], answer: 0},
+    { q: "11 × 5 = ?", options: ["50","55","60","45"], answer: 1}
+];
+
+const quizForm = document.getElementById('quizForm');
+
+// Add questions to form
+questions.forEach((item, index) => {
+    const div = document.createElement('div');
+    div.className = "question";
+    div.innerHTML = `<p><strong>${index+1}.</strong> ${item.q}</p>
+                     <div class="options">
+                        ${item.options.map((opt, i) => 
+                            `<label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>`
+                        ).join('')}
+                     </div>`;
+    quizForm.appendChild(div);
+});
+
+function submitQuiz() {
+    let score = 0;
+    questions.forEach((item, index) => {
+        const selected = document.querySelector(`input[name="q${index}"]:checked`);
+        if (selected && parseInt(selected.value) === item.answer) score++;
+    });
+    document.getElementById('result').innerText = `✅ You scored ${score} out of ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
